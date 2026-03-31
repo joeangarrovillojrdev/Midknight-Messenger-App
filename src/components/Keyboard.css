@@ -1,0 +1,110 @@
+.keyboard-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(210, 213, 219, 0.7);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  padding: 8px 6px 34px 6px;
+  border-top: 0.5px solid rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+  animation: slideUp 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+}
+
+.keyboard-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.key {
+  background: #ffffff;
+  color: #000000;
+  flex: 1;
+  max-width: 36px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: 400;
+  box-shadow: 0 1.5px 0 rgba(0,0,0,0.3);
+  transition: all 0.08s ease-out;
+  position: relative;
+  cursor: pointer;
+}
+
+.key.active {
+  background: #ffffff;
+  transform: scale(1.15) translateY(-14px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  z-index: 150;
+}
+
+.key.control {
+  max-width: none;
+  background: #adb4bc;
+  font-size: 0.95rem;
+  flex: 1.5;
+}
+
+.key.shift, .key.backspace {
+  min-width: 44px;
+}
+
+.key.icon-btn {
+  max-width: 40px;
+  background: transparent;
+  box-shadow: none;
+  color: #333;
+}
+
+.key.space {
+  flex: 4.5;
+  max-width: none;
+  font-size: 1rem;
+}
+
+.key.return {
+  background: #adb4bc;
+  font-weight: 500;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .keyboard-container {
+    background: rgba(30, 30, 30, 0.75);
+    border-top-color: rgba(255,255,255,0.05);
+  }
+  .key {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    box-shadow: 0 1.5px 0 rgba(0,0,0,0.5);
+  }
+  .key.active {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .key.control {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .key.icon-btn {
+    color: #eee;
+  }
+}
